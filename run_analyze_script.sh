@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Update and install gnuplot
 sudo apt-get update && sudo apt-get install -y gnuplot
@@ -13,7 +14,7 @@ for bench in 1 2 3; do
     echo "Processing files for bench${bench}:"
     
     # Construct the command for each benchmark
-    cmd="bash analyze.sh"
+    cmd="node analyze.js"
     
     # Loop through each service 
     for service in "${services[@]}"; do
